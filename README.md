@@ -37,6 +37,9 @@ The complete write-up, with architecture, detection engineering detail, troubles
 └── scripts/
     └── install-elk.sh                 # Elasticsearch + Kibana + Fleet setup
 ```
+## Installation
+
+Step-by-step setup instructions are in [`docs/INSTALLATION.md`](docs/INSTALLATION.md).
 
 ## Stack
 
