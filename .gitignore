@@ -1,0 +1,18 @@
+# Secrets and credentials — never commit these
+*.env
+.env.*
+*apikey*
+*api_key*
+*secret*
+*token*
+*webhook*
+credentials.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local scratch
+/scratch/
+/tmp/

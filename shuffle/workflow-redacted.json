@@ -1,0 +1,39 @@
+{
+  "name": "MISP Test",
+  "description": "Webhook from Kibana -> MISP REST search -> Discord alert on match",
+  "nodes": [
+    {
+      "name": "Webhook 1",
+      "app": "Webhook",
+      "description": "Receives the POST body from the Kibana Elasticsearch query rule action"
+    },
+    {
+      "name": "Http 1",
+      "app": "Http",
+      "method": "POST",
+      "url": "https://<SOAR_HOST>/attributes/restSearch",
+      "ssl_verify": false,
+      "headers": {
+        "Authorization": "<MISP_API_KEY>",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "value": ["$exec.process_name", "$exec.parent_name"],
+        "eventid": "<MISP_EVENT_ID>",
+        "limit": 10
+      }
+    },
+    {
+      "name": "Shuffle Tools 1",
+      "app": "Shuffle Tools",
+      "action": "Execute python",
+      "script_file": "shuffle/discord-alert.py"
+    }
+  ],
+  "edges": [
+    ["Webhook 1", "Http 1"],
+    ["Http 1", "Shuffle Tools 1"]
+  ],
+  "note": "This is a redacted, hand-written summary of the real workflow — the MISP API key, SOAR host, Discord webhook, and event ID have all been replaced with placeholders."
+}
