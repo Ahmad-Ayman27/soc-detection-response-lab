@@ -75,4 +75,4 @@ The complete write-up, with architecture, detection engineering detail, troubles
 ## Author
 
 **Eng. Ahmad** — SOC / Detection Engineering
-[LinkedIn](https://linkedin.com/in/yourprofile)
+[LinkedIn](https://www.linkedin.com/in/ahmad-ayman-728ba5258/) · [GitHub](https://github.com/Ahmad-Ayman27)
